@@ -1,0 +1,25 @@
+[project]
+name = "plushify"
+version = "0.1.0"
+description = "Aplicación web para donar y adoptar peluches. Las personas registradas publican los peluches que quieren donar, ven los de la comunidad y adoptan los que siguen disponibles."
+readme = "README.md"
+authors = [
+    { name = "José Miguel Candia", email = "jmcandia@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "email-validator>=2.4.0",
+    "flask>=3.1.3",
+    "flask-login>=0.6.3",
+    "flask-migrate>=4.1.0",
+    "flask-sqlalchemy>=3.1.1",
+    "flask-wtf>=1.3.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+plushify = "plushify:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
