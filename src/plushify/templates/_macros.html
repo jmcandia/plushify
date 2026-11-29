@@ -1,0 +1,44 @@
+{# Campo con label arriba y sus errores de validación debajo. #}
+{% macro field(f, class="", input_class="") %}
+{% set err_id = f.id ~ "-error" %}
+<div class="{{ class }}">
+    {{ f.label(class="label") }}
+    {{ f(class="input " ~ input_class ~ (" input-error" if f.errors else ""),
+    **({"aria-invalid": "true", "aria-describedby": err_id} if f.errors else {})) }}
+    {% if f.errors %}
+    <div id="{{ err_id }}" class="mt-1.5 space-y-0.5 text-xs text-red-600">
+        {% for error in f.errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{# Error de CSRF (token expirado): no está ligado a ningún campo visible. #}
+{% macro csrf_error(form) %}
+{% if form.csrf_token and form.csrf_token.errors %}
+<p class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+    La sesión del formulario expiró. Vuelve a intentarlo.
+</p>
+{% endif %}
+{% endmacro %}
+
+{# Avatar con la inicial del peluche y un color estable según su id. #}
+{% macro avatar(plush, size="size-11 text-base") %}
+{% set palettes = [
+"bg-rose-100 text-rose-700", "bg-amber-100 text-amber-700", "bg-emerald-100 text-emerald-700",
+"bg-sky-100 text-sky-700", "bg-violet-100 text-violet-700", "bg-orange-100 text-orange-700",
+] %}
+<span aria-hidden="true"
+    class="grid shrink-0 place-items-center rounded-xl font-semibold {{ size }} {{ palettes[plush.id % palettes|length] }}">
+    {{- plush.name[0]|upper -}}
+</span>
+{% endmacro %}
+
+{% macro status_badge(plush) %}
+{% if plush.is_adopted %}
+<span class="badge bg-zinc-100 text-zinc-600"><span class="size-1.5 rounded-full bg-zinc-400"></span>Adoptado</span>
+{% else %}
+<span class="badge bg-emerald-50 text-emerald-700"><span
+        class="size-1.5 rounded-full bg-emerald-500"></span>Disponible</span>
+{% endif %}
+{% endmacro %}

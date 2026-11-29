@@ -16,37 +16,89 @@ Aplicación web para donar y adoptar peluches. Las personas registradas publican
 
 Todas las páginas, salvo la de inicio, requieren sesión iniciada.
 
+## Ejecución local
+
+### Requisitos
+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) instalado. uv descarga Python 3.14 si no lo tienes.
+
+### Pasos
+
+1. **Instala las dependencias** desde la raíz del proyecto:
+
+   ```bash
+   uv sync
+   ```
+
+2. **Crea el archivo `.env`** a partir del ejemplo:
+
+   En macOS/Linux/Git Bash:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   En PowerShell:
+
+   ```bash
+   Copy-Item .env.example .env
+   ```
+
+3. **Genera una `SECRET_KEY`** y pégala en `.env`, en reemplazo de `replace-with-your-secret-key`:
+
+   ```bash
+   uv run python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+
+   La app no arranca sin esta variable. `DATABASE_URL` puede quedar con su valor por defecto (`sqlite:///plushify.db`), que crea la base de datos en `instance/plushify.db`.
+
+4. **Crea la base de datos** aplicando las migraciones:
+
+   ```bash
+   uv run flask --app plushify db upgrade
+   ```
+
+5. **Inicia el servidor de desarrollo**:
+
+   ```bash
+   uv run flask --app plushify run --debug
+   ```
+
+   Abre <http://127.0.0.1:5000>, crea una cuenta y empieza a donar.
+
+> El modo `--debug` recarga el código automáticamente y activa el depurador interactivo. Úsalo solo en tu máquina, nunca en un servidor público.
+
 ## Requisitos de aprobación
 
 **Requisitos mínimos:**
 
-- [ ] Inicio de sesión y Registro con validaciones:
-  - [ ] Los errores de validación se deben mostrar en la página.
-  - [ ] Cerrar sesión.
-- [ ] Página Principal:
-  - [ ] El botón "Borrar" aparece si el usuario conectado donó el peluche.
-  - [ ] El botón Borrar elimina el libro de la base de datos.
-  - [ ] El botón "Editar" aparece si el usuario conectado donó el peluche.
-  - [ ] El botón Editar redirecciona a la página Editar.
-  - [ ] La página principal debe decir "Bienvenido {{ nombre de usuario }}"
-- [ ] El enlace "Ver" redirecciona a la página individual de cada peluche.
-- [ ] Crear una nueva donación:
-  - [ ] Esta pantalla solo es accesada si el usuario inició sesión
-  - [ ] Validar que los campos no estén vacíos
-- [ ] Editar una donación:
-  - [ ] Esta pantalla solo es accesada si el usuario inició sesión
-  - [ ] Mismas validaciones que la creación
-  - [ ] Los campos están pre-populados con la información actual de ese peluche desde la base de datos.
-- [ ] HTML y CSS deben reflejar la estructura como mínimo al 75% de precisión.
+- [X] Inicio de sesión y Registro con validaciones:
+  - [X] Los errores de validación se deben mostrar en la página.
+  - [X] Cerrar sesión.
+- [X] Página Principal:
+  - [X] El botón "Borrar" aparece si el usuario conectado donó el peluche.
+  - [X] El botón Borrar elimina el libro de la base de datos.
+  - [X] El botón "Editar" aparece si el usuario conectado donó el peluche.
+  - [X] El botón Editar redirecciona a la página Editar.
+  - [X] La página principal debe decir "Bienvenido {{ nombre de usuario }}"
+- [X] El enlace "Ver" redirecciona a la página individual de cada peluche.
+- [X] Crear una nueva donación:
+  - [X] Esta pantalla solo es accesada si el usuario inició sesión
+  - [X] Validar que los campos no estén vacíos
+- [X] Editar una donación:
+  - [X] Esta pantalla solo es accesada si el usuario inició sesión
+  - [X] Mismas validaciones que la creación
+  - [X] Los campos están pre-populados con la información actual de ese peluche desde la base de datos.
+- [X] HTML y CSS deben reflejar la estructura como mínimo al 75% de precisión.
 
 **Bonus:**
 
-- [ ] El usuario es capaz de Adoptar un peluche
-- [ ] Se muestra cuáles de los peluches están Adoptados
-- [ ] El nombre del peluche debe ser único
-- [ ] En la edición, implementar las mismas validaciones. El nombre del peluche puede ser el mismo que en antes
-- [ ] En los detalles del peluche se muestra quién lo adoptó (en caso de aplicar)
-- [ ] En los detalles del peluche se muestra cuántas personas han ingresado a esa página, es decir cada visita a esa página específica debe de aumentar el contador de vistas de ese peluche en 1.
+- [X] El usuario es capaz de Adoptar un peluche
+- [X] Se muestra cuáles de los peluches están Adoptados
+- [X] El nombre del peluche debe ser único
+- [X] En la edición, implementar las mismas validaciones. El nombre del peluche puede ser el mismo que en antes
+- [X] En los detalles del peluche se muestra quién lo adoptó (en caso de aplicar)
+- [X] En los detalles del peluche se muestra cuántas personas han ingresado a esa página, es decir cada visita a esa página específica debe de aumentar el contador de vistas de ese peluche en 1.
 
 ## Autor
 

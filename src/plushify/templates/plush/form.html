@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, csrf_error %}
+
+{% block title %}{{ title }} · Plushify{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-xl">
+    <a href="{{ url_for('plush.dashboard') }}"
+        class="mb-6 inline-flex items-center gap-1 text-sm text-zinc-500 transition-colors hover:text-zinc-900">
+        <span aria-hidden="true">←</span> Volver al inicio
+    </a>
+
+    <div class="card p-6 sm:p-8">
+        <h1 class="text-xl font-semibold tracking-tight">{{ title }}</h1>
+        <p class="mt-1 text-sm text-zinc-500">
+            {% if plush %}Actualiza la información de «{{ plush.name }}».{% else %}Comparte un peluche con la
+            comunidad.{%
+            endif %}
+        </p>
+
+        <form method="post" class="mt-6 space-y-5" novalidate>
+            {{ form.hidden_tag() }}
+            {{ csrf_error(form) }}
+            {{ field(form.name) }}
+            {{ field(form.description, input_class="min-h-32 resize-y") }}
+            <div class="flex items-center justify-end gap-2 border-t border-zinc-100 pt-5">
+                <a class="btn btn-ghost" href="{{ url_for('plush.dashboard') }}">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, csrf_error %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl">
+    <div class="mb-12 text-center">
+        <span
+            class="mx-auto mb-6 grid size-12 place-items-center rounded-2xl bg-zinc-900 text-lg font-semibold text-white">P</span>
+        <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Dona un peluche, regala una sonrisa.
+        </h1>
+        <p class="mx-auto mt-3 max-w-md text-zinc-500 text-pretty">
+            Crea una cuenta o inicia sesión para donar y adoptar peluches en Plushify.
+        </p>
+    </div>
+
+    <div class="grid items-start gap-6 lg:grid-cols-5">
+        <section class="card p-6 sm:p-8 lg:col-span-3" aria-labelledby="register-title">
+            <h2 id="register-title" class="text-lg font-semibold">Crear cuenta</h2>
+            <p class="mt-1 text-sm text-zinc-500">Solo toma un minuto.</p>
+            <form method="post" action="{{ url_for('auth.register') }}" class="mt-6 space-y-4" novalidate>
+                {{ register_form.hidden_tag() }}
+                {{ csrf_error(register_form) }}
+                <div class="grid gap-4 sm:grid-cols-2">
+                    {{ field(register_form.first_name) }}
+                    {{ field(register_form.last_name) }}
+                </div>
+                {{ field(register_form.email) }}
+                <div class="grid gap-4 sm:grid-cols-2">
+                    {{ field(register_form.password) }}
+                    {{ field(register_form.confirm_password) }}
+                </div>
+                <button class="btn btn-primary w-full" type="submit">Registrar</button>
+            </form>
+        </section>
+
+        <section class="card p-6 sm:p-8 lg:col-span-2" aria-labelledby="login-title">
+            <h2 id="login-title" class="text-lg font-semibold">Iniciar sesión</h2>
+            <p class="mt-1 text-sm text-zinc-500">¿Ya tienes cuenta? Bienvenido de vuelta.</p>
+            <form method="post" action="{{ url_for('auth.login') }}" class="mt-6 space-y-4" novalidate>
+                {{ login_form.hidden_tag() }}
+                {{ csrf_error(login_form) }}
+                {{ field(login_form.email) }}
+                {{ field(login_form.password) }}
+                <button class="btn btn-secondary w-full" type="submit">Iniciar Sesión</button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

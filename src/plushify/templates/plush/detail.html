@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, status_badge %}
+
+{% block title %}{{ plush.name }} · Plushify{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+    <a href="{{ url_for('plush.dashboard') }}"
+        class="mb-6 inline-flex items-center gap-1 text-sm text-zinc-500 transition-colors hover:text-zinc-900">
+        <span aria-hidden="true">←</span> Volver al inicio
+    </a>
+
+    <article class="card overflow-hidden">
+        <div class="p-6 sm:p-8">
+            <div class="flex items-start gap-4">
+                {{ avatar(plush, "size-16 text-2xl") }}
+                <div class="min-w-0 flex-1">
+                    <h1 class="text-2xl font-semibold tracking-tight">{{ plush.name }}</h1>
+                    <div class="mt-2">{{ status_badge(plush) }}</div>
+                </div>
+                {% if plush.donor_id == current_user.id and not plush.is_adopted %}
+                <a class="btn btn-secondary" href="{{ url_for('plush.edit', plush_id=plush.id) }}">Editar</a>
+                {% endif %}
+            </div>
+            <p class="mt-6 whitespace-pre-line leading-relaxed text-zinc-600">{{ plush.description }}</p>
+        </div>
+
+        <dl
+            class="grid divide-y divide-zinc-100 border-t border-zinc-100 bg-zinc-50/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div class="px-6 py-4">
+                <dt class="text-xs font-medium uppercase tracking-wide text-zinc-500">Dueño</dt>
+                <dd class="mt-1 truncate text-sm font-medium">{{ plush.donor.first_name }} {{ plush.donor.last_name }}
+                </dd>
+            </div>
+            <div class="px-6 py-4">
+                <dt class="text-xs font-medium uppercase tracking-wide text-zinc-500">Adoptado por</dt>
+                <dd class="mt-1 truncate text-sm font-medium">
+                    {%- if plush.is_adopted %}{{ plush.adopter.first_name }} {{ plush.adopter.last_name }}
+                    {%- else %}<span class="text-zinc-400">Nadie todavía</span>{% endif -%}
+                </dd>
+            </div>
+            <div class="px-6 py-4">
+                <dt class="text-xs font-medium uppercase tracking-wide text-zinc-500">Visitas</dt>
+                <dd class="mt-1 text-sm font-medium tabular-nums">{{ plush.views }}</dd>
+            </div>
+        </dl>
+    </article>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar, status_badge %}
+
+{% block content %}
+{% set available = plushies | rejectattr("is_adopted") | list | length %}
+<div class="mb-10">
+    <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Bienvenido {{ current_user.first_name }}</h1>
+    <p class="mt-2 text-zinc-500">
+        {{ plushies|length }} peluche{{ "s" if plushies|length != 1 }} en la comunidad ·
+        {{ available }} disponible{{ "s" if available != 1 }} para adoptar
+    </p>
+</div>
+
+{% if plushies %}
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for plush in plushies %}
+    <li class="card flex flex-col p-5 transition-shadow hover:shadow-md">
+        <div class="flex items-start gap-3">
+            {{ avatar(plush) }}
+            <div class="min-w-0 flex-1">
+                <h2 class="truncate font-semibold">{{ plush.name }}</h2>
+                <p class="truncate text-sm text-zinc-500">Donador: {{ plush.donor.first_name }}</p>
+            </div>
+        </div>
+
+        <p class="mt-4 line-clamp-2 flex-1 text-sm text-zinc-600">{{ plush.description }}</p>
+
+        <div class="mt-5 flex items-center gap-1 border-t border-zinc-100 pt-4">
+            {{ status_badge(plush) }}
+            <div class="ml-auto flex items-center gap-1">
+                <a class="btn btn-ghost" href="{{ url_for('plush.detail', plush_id=plush.id) }}">Ver</a>
+                {% if plush.donor_id == current_user.id and not plush.is_adopted %}
+                <a class="btn btn-ghost" href="{{ url_for('plush.edit', plush_id=plush.id) }}">Editar</a>
+                <form method="post" action="{{ url_for('plush.delete', plush_id=plush.id) }}"
+                    onsubmit="return confirm(this.dataset.msg);"
+                    data-msg="¿Borrar «{{ plush.name }}»? Esta acción no se puede deshacer.">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-danger" type="submit">Borrar</button>
+                </form>
+                {% elif plush.donor_id == current_user.id and plush.is_adopted %}
+                <span class="text-sm text-zinc-500">Adoptado</span>
+                {% elif plush.donor_id != current_user.id and not plush.is_adopted %}
+                <form method="post" action="{{ url_for('plush.adopt', plush_id=plush.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-primary" type="submit">Adoptar</button>
+                </form>
+                {% else %}
+                <span class="text-sm text-zinc-500">Adoptado</span>
+                {% endif %}
+            </div>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="card flex flex-col items-center px-6 py-16 text-center">
+    <span class="grid size-12 place-items-center rounded-2xl bg-zinc-100 text-xl" aria-hidden="true">🧸</span>
+    <h2 class="mt-4 font-semibold">Aún no hay peluches</h2>
+    <p class="mt-1 text-sm text-zinc-500">Sé el primero en donar uno a la comunidad.</p>
+    <a class="btn btn-primary mt-6" href="{{ url_for('plush.create') }}">Donar Peluche</a>
+</div>
+{% endif %}
+{% endblock %}
